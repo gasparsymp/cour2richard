@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cour de Richard</title>
+<style>
+:root {
+  --beige:    #F5EDD8;
+  --beige2:   #EDE0C4;
+  --beige3:   #DDD0B0;
+  --bordeaux: #7B2D3E;
+  --bordeaux2:#9B3D52;
+  --bordeaux3:#5A1E2C;
+  --or:       #C4962A;
+  --texte:    #2C1A10;
+  --texte2:   #5C3D2E;
+  --blanc:    #FFFDF7;
+  --ombre:    rgba(44,26,16,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Georgia',serif;background:var(--beige);color:var(--texte);min-height:100vh;}
+a{color:var(--bordeaux);text-decoration:none;}
+
+/* HEADER */
+header{background:var(--bordeaux3);color:var(--beige);padding:0;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px var(--ombre);}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:44px;height:44px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--bordeaux3);font-weight:bold;}
+.logo-texte h1{font-size:1.2rem;font-weight:normal;letter-spacing:0.05em;color:var(--beige);}
+.logo-texte p{font-size:0.7rem;color:var(--beige3);letter-spacing:0.1em;text-transform:uppercase;}
+.header-actions{display:flex;align-items:center;gap:12px;}
+#btn-connexion{background:var(--or);color:var(--bordeaux3);border:none;padding:8px 18px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:0.85rem;font-weight:bold;}
+#btn-connexion:hover{background:#D4A63A;}
+#info-user{font-size:0.8rem;color:var(--beige2);}
+#btn-deconnexion{background:transparent;border:1px solid var(--beige3);color:var(--beige2);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.8rem;font-family:inherit;display:none;}
+#btn-deconnexion:hover{background:var(--bordeaux2);}
+
+/* NAV */
+nav{background:var(--bordeaux);display:flex;gap:0;overflow-x:auto;}
+nav button{background:transparent;border:none;color:var(--beige2);padding:10px 18px;cursor:pointer;font-family:'Georgia',serif;font-size:0.85rem;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.2s;}
+nav button:hover{color:var(--beige);background:rgba(255,255,255,0.08);}
+nav button.active{color:var(--or);border-bottom-color:var(--or);background:rgba(255,255,255,0.05);}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:24px 16px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* HÉROS */
+.hero{background:linear-gradient(135deg,var(--bordeaux3),var(--bordeaux));color:var(--beige);border-radius:8px;padding:48px 36px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;}
+.hero::before{content:'⚜';position:absolute;top:-20px;right:20px;font-size:120px;opacity:0.06;color:var(--or);}
+.hero h2{font-size:2rem;font-weight:normal;margin-bottom:12px;color:var(--beige);}
+.hero p{color:var(--beige2);font-size:1rem;max-width:600px;margin:0 auto;}
+
+/* CARTES */
+.carte{background:var(--blanc);border-radius:8px;padding:20px;margin-bottom:16px;border:1px solid var(--beige3);box-shadow:0 2px 6px var(--ombre);}
+.carte h3{color:var(--bordeaux);margin-bottom:8px;font-size:1rem;}
+.carte-meta{font-size:0.78rem;color:var(--texte2);margin-bottom:8px;}
+.carte p{font-size:0.9rem;line-height:1.6;color:var(--texte);}
+
+/* GRILLES */
+.grille-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.grille-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.grille-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+
+/* PHOTOS */
+.carte-photo{background:var(--blanc);border-radius:8px;overflow:hidden;border:1px solid var(--beige3);box-shadow:0 2px 6px var(--ombre);cursor:pointer;transition:transform 0.2s;}
+.carte-photo:hover{transform:translateY(-2px);}
+.carte-photo img{width:100%;height:160px;object-fit:cover;display:block;}
+.carte-photo-info{padding:10px;font-size:0.8rem;color:var(--texte2);}
+.carte-photo-info p{color:var(--texte);font-size:0.85rem;}
+
+/* ALBUMS */
+.carte-album{background:var(--blanc);border-radius:8px;padding:20px;border:1px solid var(--beige3);cursor:pointer;transition:all 0.2s;text-align:center;}
+.carte-album:hover{border-color:var(--bordeaux);box-shadow:0 4px 12px var(--ombre);}
+.carte-album h3{color:var(--bordeaux);margin-bottom:6px;}
+.carte-album p{font-size:0.8rem;color:var(--texte2);}
+
+/* TROMBI */
+.carte-trombi{background:var(--blanc);border-radius:8px;padding:20px;text-align:center;border:1px solid var(--beige3);box-shadow:0 2px 6px var(--ombre);}
+.trombi-avatar{width:80px;height:80px;border-radius:50%;background:var(--beige2);margin:0 auto 12px;border:3px solid var(--bordeaux);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--bordeaux2);}
+.trombi-avatar img{width:100%;height:100%;object-fit:cover;}
+.carte-trombi h3{color:var(--bordeaux);font-size:0.95rem;margin-bottom:4px;}
+.carte-trombi .role{font-size:0.78rem;color:var(--or);font-style:italic;margin-bottom:6px;}
+.carte-trombi p{font-size:0.8rem;color:var(--texte2);}
+
+/* FORUM */
+.message-forum{background:var(--blanc);border-radius:8px;padding:16px;margin-bottom:12px;border-left:3px solid var(--bordeaux2);box-shadow:0 1px 4px var(--ombre);}
+.message-forum.reponse{margin-left:32px;border-left-color:var(--or);background:var(--beige);}
+.message-auteur{font-size:0.78rem;color:var(--bordeaux);font-weight:bold;margin-bottom:4px;}
+.message-date{font-size:0.72rem;color:var(--texte2);}
+.message-contenu{font-size:0.9rem;line-height:1.5;margin:8px 0;color:var(--texte);}
+.message-actions{display:flex;gap:8px;margin-top:8px;}
+.btn-repondre{background:none;border:1px solid var(--beige3);padding:3px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;color:var(--texte2);font-family:inherit;}
+.btn-repondre:hover{border-color:var(--bordeaux);color:var(--bordeaux);}
+.btn-danger{background:none;border:1px solid #ddd;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;color:#999;font-family:inherit;}
+.btn-danger:hover{border-color:#c00;color:#c00;}
+
+/* FORUM FORM */
+.forum-form{background:var(--blanc);border-radius:8px;padding:20px;margin-bottom:20px;border:1px solid var(--beige3);}
+.forum-form h3{color:var(--bordeaux);margin-bottom:12px;font-size:0.95rem;}
+.forum-form textarea{width:100%;border:1px solid var(--beige3);border-radius:4px;padding:10px;font-family:inherit;font-size:0.9rem;resize:vertical;min-height:80px;background:var(--beige);color:var(--texte);}
+.forum-form input{width:100%;border:1px solid var(--beige3);border-radius:4px;padding:8px;font-family:inherit;font-size:0.9rem;background:var(--beige);color:var(--texte);margin-bottom:8px;}
+.forum-anon{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:0.85rem;color:var(--texte2);}
+
+/* BOUTONS */
+.btn{display:inline-block;padding:9px 20px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:0.88rem;border:none;transition:all 0.2s;}
+.btn-primary{background:var(--bordeaux);color:var(--beige);} .btn-primary:hover{background:var(--bordeaux2);}
+.btn-secondary{background:var(--beige2);color:var(--texte);border:1px solid var(--beige3);} .btn-secondary:hover{background:var(--beige3);}
+.btn-or{background:var(--or);color:var(--bordeaux3);} .btn-or:hover{filter:brightness(1.1);}
+.btn-small{padding:5px 12px;font-size:0.8rem;}
+.btn-danger-full{background:#c00;color:#fff;} .btn-danger-full:hover{background:#900;}
+
+/* FORMULAIRES */
+.form-groupe{margin-bottom:14px;}
+.form-groupe label{display:block;font-size:0.82rem;color:var(--texte2);margin-bottom:4px;}
+.form-groupe input,.form-groupe textarea,.form-groupe select{width:100%;padding:9px 12px;border:1px solid var(--beige3);border-radius:4px;font-family:inherit;font-size:0.9rem;background:var(--beige);color:var(--texte);}
+.form-groupe input:focus,.form-groupe textarea:focus,.form-groupe select:focus{outline:2px solid var(--bordeaux2);border-color:var(--bordeaux);}
+
+/* SECTION TITRE */
+.section-titre{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--beige3);}
+.section-titre h2{color:var(--bordeaux3);font-size:1.3rem;font-weight:normal;}
+
+/* STATS DASHBOARD */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px;}
+.stat-carte{background:var(--blanc);border-radius:8px;padding:16px;text-align:center;border:1px solid var(--beige3);}
+.stat-val{font-size:2rem;color:var(--bordeaux);font-weight:bold;}
+.stat-label{font-size:0.78rem;color:var(--texte2);margin-top:4px;}
+
+/* TABLEAU */
+.tableau{width:100%;border-collapse:collapse;font-size:0.88rem;}
+.tableau th{background:var(--bordeaux);color:var(--beige);padding:10px;text-align:left;}
+.tableau td{padding:9px 10px;border-bottom:1px solid var(--beige3);vertical-align:middle;}
+.tableau tr:hover td{background:var(--beige);}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.72rem;}
+.badge-ok{background:#e8f5e9;color:#2e7d32;}
+.badge-non{background:#fce4ec;color:#b71c1c;}
+.badge-or{background:#fff8e1;color:#f57f17;}
+
+/* PERMS GRID */
+.perms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:12px 0;}
+.perm-item{display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--texte);background:var(--beige);padding:6px 10px;border-radius:4px;border:1px solid var(--beige3);}
+.perm-item input{width:16px;height:16px;accent-color:var(--bordeaux);}
+
+/* COMPTA */
+.compta-ligne{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--beige3);}
+.compta-ligne:hover{background:var(--beige);}
+.montant-dep{color:#c00;font-weight:bold;}
+.montant-ent{color:#2e7d32;font-weight:bold;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,26,16,0.55);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--blanc);border-radius:8px;padding:28px;width:90%;max-width:500px;max-height:85vh;overflow-y:auto;position:relative;}
+.modal h2{color:var(--bordeaux3);margin-bottom:20px;font-size:1.1rem;font-weight:normal;}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--texte2);}
+
+/* ÉVÉNEMENTS */
+.carte-event{background:var(--blanc);border-radius:8px;padding:18px;border-left:4px solid var(--bordeaux);box-shadow:0 2px 6px var(--ombre);}
+.carte-event h3{color:var(--bordeaux);margin-bottom:6px;}
+.carte-event .date-event{font-size:0.8rem;color:var(--or);font-weight:bold;margin-bottom:6px;}
+.carte-event p{font-size:0.88rem;color:var(--texte2);}
+
+/* ALERTES */
+.alerte{padding:12px 16px;border-radius:4px;margin-bottom:12px;font-size:0.88rem;}
+.alerte-ok{background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;}
+.alerte-erreur{background:#fce4ec;color:#b71c1c;border:1px solid #f8bbd0;}
+.alerte-info{background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;}
+
+/* SPINNER */
+.spinner{text-align:center;padding:32px;color:var(--texte2);font-size:0.9rem;}
+
+/* BACKNAV */
+.back-nav{display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer;color:var(--bordeaux);font-size:0.88rem;}
+.back-nav:hover{color:var(--bordeaux2);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .header-top{padding:10px 12px;}
+  .logo-texte p{display:none;}
+  nav button{padding:10px 12px;font-size:0.78rem;}
+  main{padding:16px 10px;}
+  .hero{padding:28px 16px;}
+  .hero h2{font-size:1.4rem;}
+}
+
+/* PHOTO LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:300;align-items:center;justify-content:center;}
+.lightbox.active{display:flex;}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;}
+.lightbox-close{position:fixed;top:16px;right:20px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;}
+
+/* SÉPARATEUR */
+.separateur{border:none;border-top:1px solid var(--beige3);margin:20px 0;}
+
+/* FORMULAIRES */
+.form-builder{display:flex;flex-direction:column;gap:16px;}
+.question-bloc{background:var(--blanc);border:1px solid var(--beige3);border-radius:8px;padding:16px;position:relative;}
+.question-bloc .q-label{font-size:0.9rem;font-weight:bold;color:var(--bordeaux3);margin-bottom:8px;}
+.question-bloc .q-required{color:#c00;margin-left:4px;}
+.q-input{width:100%;padding:10px 12px;border:1px solid var(--beige3);border-radius:4px;font-family:inherit;font-size:0.9rem;background:var(--beige);color:var(--texte);}
+.q-input:focus{outline:2px solid var(--bordeaux2);border-color:var(--bordeaux);}
+.q-textarea{resize:vertical;min-height:100px;}
+.q-radio,.q-checkbox{display:flex;flex-direction:column;gap:8px;}
+.q-radio label,.q-checkbox label{display:flex;align-items:center;gap:10px;font-size:0.9rem;cursor:pointer;}
+.q-radio input,.q-checkbox input{width:18px;height:18px;accent-color:var(--bordeaux);}
+.carte-formulaire{background:var(--blanc);border-radius:8px;padding:20px;border:1px solid var(--beige3);box-shadow:0 2px 6px var(--ombre);}
+.carte-formulaire h3{color:var(--bordeaux);margin-bottom:6px;}
+.carte-formulaire .slug-link{font-size:0.78rem;color:var(--texte2);font-family:monospace;background:var(--beige2);padding:2px 6px;border-radius:3px;}
+.formulaire-public{max-width:680px;margin:0 auto;}
+.formulaire-public .form-header{background:linear-gradient(135deg,var(--bordeaux3),var(--bordeaux));color:var(--beige);border-radius:8px 8px 0 0;padding:28px 24px;margin-bottom:0;}
+.formulaire-public .form-header h2{font-size:1.4rem;font-weight:normal;margin-bottom:8px;}
+.formulaire-public .form-header p{font-size:0.9rem;color:var(--beige2);}
+.formulaire-public .form-body{background:var(--blanc);border:1px solid var(--beige3);border-top:none;border-radius:0 0 8px 8px;padding:24px;}
+.succes-formulaire{text-align:center;padding:48px 24px;background:var(--blanc);border-radius:8px;border:1px solid var(--beige3);}
+.succes-formulaire .check{font-size:3rem;color:#2e7d32;margin-bottom:16px;}
+.succes-formulaire h3{color:var(--bordeaux3);margin-bottom:8px;}
+.q-edit-bloc{background:var(--beige);border:1px solid var(--beige3);border-radius:6px;padding:14px;margin-bottom:10px;position:relative;}
+.q-edit-bloc input,.q-edit-bloc select,.q-edit-bloc textarea{width:100%;margin-top:4px;padding:7px 10px;border:1px solid var(--beige3);border-radius:4px;font-family:inherit;font-size:0.85rem;background:var(--blanc);}
+.q-edit-actions{display:flex;gap:6px;margin-top:8px;}
+.reponses-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:8px;}
+.reponses-table th{background:var(--bordeaux);color:var(--beige);padding:8px;}
+.reponses-table td{padding:7px 8px;border-bottom:1px solid var(--beige3);vertical-align:top;}
+.reponses-table tr:hover td{background:var(--beige);}
+@media(max-width:600px){
+  .formulaire-public .form-header{padding:20px 16px;}
+  .formulaire-public .form-body{padding:16px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-icon">⚜</div>
+      <div class="logo-texte">
+        <h1>La Cour de Richard</h1>
+        <p>Spectacles nocturnes · Château de Talmont</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="info-user"></span>
+      <button id="btn-connexion" onclick="ouvrirModal('modal-login')">Connexion</button>
+      <button id="btn-deconnexion" onclick="deconnecter()">Déconnexion</button>
+    </div>
+  </div>
+  <nav id="nav-principale"></nav>
+</header>
+
+<!-- PAGES -->
+<main>
+
+  <!-- ACCUEIL -->
+  <div class="page active" id="page-accueil">
+    <div class="hero">
+      <h2>Bienvenue à La Cour de Richard</h2>
+      <p>Association des spectacles nocturnes du Château de Talmont. Découvrez notre univers médiéval, nos actualités et nos prochains événements.</p>
+    </div>
+    <div class="grille-2" id="accueil-actus"></div>
+  </div>
+
+  <!-- ACTUALITÉS -->
+  <div class="page" id="page-actus">
+    <div class="section-titre">
+      <h2>Actualités</h2>
+      <button class="btn btn-primary btn-small" id="btn-poster-actu" style="display:none" onclick="ouvrirModal('modal-actu')">+ Nouvelle actu</button>
+    </div>
+    <div id="liste-actus"></div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div class="page" id="page-photos">
+    <div id="vue-albums">
+      <div class="section-titre">
+        <h2>Galerie photos</h2>
+        <button class="btn btn-primary btn-small" id="btn-creer-album" style="display:none" onclick="ouvrirModal('modal-album')">+ Album</button>
+      </div>
+      <div class="grille-3" id="liste-albums"></div>
+    </div>
+    <div id="vue-photos" style="display:none">
+      <div class="back-nav" onclick="afficherAlbums()">← Retour aux albums</div>
+      <div class="section-titre">
+        <h2 id="titre-album-courant">Photos</h2>
+        <button class="btn btn-primary btn-small" id="btn-ajouter-photo" style="display:none" onclick="ouvrirModal('modal-photo')">+ Photo</button>
+      </div>
+      <div class="grille-4" id="liste-photos"></div>
+    </div>
+  </div>
+
+  <!-- TROMBINOSCOPE -->
+  <div class="page" id="page-trombi">
+    <div class="section-titre">
+      <h2>Trombinoscope</h2>
+      <button class="btn btn-primary btn-small" id="btn-ajouter-trombi" style="display:none" onclick="ouvrirModal('modal-trombi-add')">+ Ajouter</button>
+    </div>
+    <div class="grille-3" id="liste-trombi"></div>
+  </div>
+
+  <!-- FORUM -->
+  <div class="page" id="page-forum">
+    <div class="section-titre"><h2>Forum</h2></div>
+    <div class="forum-form">
+      <h3>Poster un message</h3>
+      <input id="forum-nom" type="text" placeholder="Votre nom (optionnel)">
+      <div class="forum-anon"><input type="checkbox" id="forum-anon"><label for="forum-anon">Poster anonymement</label></div>
+      <textarea id="forum-contenu" placeholder="Votre message..."></textarea>
+      <div style="margin-top:10px"><button class="btn btn-primary" onclick="posterMessageForum()">Envoyer</button></div>
+    </div>
+    <div id="liste-forum"></div>
+  </div>
+
+  <!-- ÉVÉNEMENTS -->
+  <div class="page" id="page-events">
+    <div class="section-titre">
+      <h2>Événements</h2>
+      <button class="btn btn-primary btn-small" id="btn-creer-event" style="display:none" onclick="ouvrirModal('modal-event')">+ Événement</button>
+    </div>
+    <div class="grille-2" id="liste-events"></div>
+  </div>
+
+  <!-- ESPACE MEMBRE -->
+  <div class="page" id="page-espace">
+    <div class="section-titre"><h2>Espace membre</h2></div>
+    <div class="grille-2">
+      <div class="carte">
+        <h3>Mon profil</h3>
+        <div id="profil-info"></div>
+        <button class="btn btn-secondary btn-small" style="margin-top:12px" onclick="ouvrirModal('modal-mdp')">Changer mon mot de passe</button>
+      </div>
+      <div class="carte" id="carte-dashboard" style="display:none">
+        <h3>Tableau de bord</h3>
+        <div class="stats-grid" id="stats-dashboard"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBRES (admin) -->
+  <div class="page" id="page-membres">
+    <div class="section-titre">
+      <h2>Gestion des membres</h2>
+      <button class="btn btn-primary btn-small" onclick="ouvrirModal('modal-creer-membre')">+ Nouveau membre</button>
+    </div>
+    <div id="alerte-membres"></div>
+    <div style="overflow-x:auto">
+      <table class="tableau" id="tableau-membres">
+        <thead><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Statut</th><th>Inscription</th><th>Actions</th></tr></thead>
+        <tbody id="corps-membres"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPTABILITÉ -->
+  <div class="page" id="page-compta">
+    <div class="section-titre"><h2>Comptabilité</h2></div>
+    <div class="stats-grid">
+      <div class="stat-carte"><div class="stat-val" id="stat-entrees">—</div><div class="stat-label">Total entrées</div></div>
+      <div class="stat-carte"><div class="stat-val" id="stat-depenses">—</div><div class="stat-label">Total dépenses</div></div>
+      <div class="stat-carte"><div class="stat-val" id="stat-solde">—</div><div class="stat-label">Solde</div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <button class="btn btn-secondary btn-small" onclick="afficherCompta('entrees')">Entrées</button>
+      <button class="btn btn-secondary btn-small" onclick="afficherCompta('depenses')">Dépenses</button>
+      <button class="btn btn-or btn-small" id="btn-ajout-dep" onclick="ouvrirModal('modal-depense')">+ Dépense</button>
+      <button class="btn btn-or btn-small" id="btn-ajout-ent" onclick="ouvrirModal('modal-entree')">+ Entrée</button>
+    </div>
+    <div id="liste-compta"></div>
+  </div>
+
+
+  <!-- FORMULAIRES (admin) -->
+  <div class="page" id="page-formulaires">
+    <div class="section-titre">
+      <h2>Formulaires</h2>
+      <button class="btn btn-primary btn-small" onclick="ouvrirModal('modal-creer-form')">+ Nouveau formulaire</button>
+    </div>
+    <div id="alerte-formulaires"></div>
+    <div class="grille-2" id="liste-formulaires"></div>
+  </div>
+
+  <!-- VISUALISEUR FORMULAIRE PUBLIC -->
+  <div class="page" id="page-form-public">
+    <div class="formulaire-public" id="form-public-container">
+      <div class="spinner">Chargement du formulaire...</div>
+    </div>
+  </div>
+
+  <!-- RÉPONSES D'UN FORMULAIRE (admin) -->
+  <div class="page" id="page-form-reponses">
+    <div class="back-nav" onclick="afficherPage('formulaires')">← Retour aux formulaires</div>
+    <div class="section-titre">
+      <h2 id="titre-form-reponses">Réponses</h2>
+    </div>
+    <div id="liste-reponses-form"></div>
+  </div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="fermerLightbox()">
+  <button class="lightbox-close" onclick="fermerLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- === MODALS === -->
+
+<!-- LOGIN -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-login')">×</button>
+    <h2>Connexion</h2>
+    <div id="alerte-login"></div>
+    <div class="form-groupe"><label>Email</label><input type="email" id="login-email" placeholder="votre@email.fr"></div>
+    <div class="form-groupe"><label>Mot de passe</label><input type="password" id="login-mdp"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="seConnecter()">Se connecter</button>
+  </div>
+</div>
+
+<!-- CHANGER MDP -->
+<div class="modal-overlay" id="modal-mdp">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-mdp')">×</button>
+    <h2>Changer le mot de passe</h2>
+    <div id="alerte-mdp"></div>
+    <div class="form-groupe"><label>Ancien mot de passe</label><input type="password" id="mdp-ancien"></div>
+    <div class="form-groupe"><label>Nouveau mot de passe</label><input type="password" id="mdp-nouveau"></div>
+    <div class="form-groupe"><label>Confirmer</label><input type="password" id="mdp-confirm"></div>
+    <button class="btn btn-primary" onclick="changerMdp()">Valider</button>
+  </div>
+</div>
+
+<!-- POSTER ACTU -->
+<div class="modal-overlay" id="modal-actu">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-actu')">×</button>
+    <h2>Nouvelle actualité</h2>
+    <div id="alerte-actu"></div>
+    <div class="form-groupe"><label>Titre</label><input type="text" id="actu-titre"></div>
+    <div class="form-groupe"><label>Contenu</label><textarea id="actu-contenu" rows="5"></textarea></div>
+    <div class="form-groupe"><label>Image URL (optionnel)</label><input type="url" id="actu-image"></div>
+    <div class="form-groupe"><label>Catégorie</label><input type="text" id="actu-categorie" value="General"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="actu-epingle"><label for="actu-epingle" style="font-size:0.85rem">Épingler</label></div>
+    <button class="btn btn-primary" onclick="posterActu()">Publier</button>
+  </div>
+</div>
+
+<!-- ALBUM -->
+<div class="modal-overlay" id="modal-album">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-album')">×</button>
+    <h2>Créer un album</h2>
+    <div class="form-groupe"><label>Nom de l'album</label><input type="text" id="album-nom"></div>
+    <div class="form-groupe"><label>Description</label><textarea id="album-desc" rows="3"></textarea></div>
+    <button class="btn btn-primary" onclick="creerAlbum()">Créer</button>
+  </div>
+</div>
+
+<!-- PHOTO -->
+<div class="modal-overlay" id="modal-photo">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-photo')">×</button>
+    <h2>Ajouter une photo</h2>
+    <div class="alerte alerte-info" style="margin-bottom:12px;font-size:0.8rem">💡 Hébergez d'abord votre photo sur Google Drive (partagé publiquement) ou Imgur, puis collez l'URL ici.</div>
+    <div class="form-groupe"><label>URL de la photo</label><input type="url" id="photo-url" placeholder="https://..."></div>
+    <div class="form-groupe"><label>Description</label><input type="text" id="photo-desc"></div>
+    <button class="btn btn-primary" onclick="ajouterPhoto()">Ajouter</button>
+  </div>
+</div>
+
+<!-- TROMBINOSCOPE ADD -->
+<div class="modal-overlay" id="modal-trombi-add">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-trombi-add')">×</button>
+    <h2>Ajouter au trombinoscope</h2>
+    <div class="form-groupe"><label>Nom</label><input type="text" id="trombi-nom"></div>
+    <div class="form-groupe"><label>Prénom</label><input type="text" id="trombi-prenom"></div>
+    <div class="form-groupe"><label>Rôle dans l'asso</label><input type="text" id="trombi-role"></div>
+    <div class="form-groupe"><label>URL Photo</label><input type="url" id="trombi-photo"></div>
+    <div class="form-groupe"><label>Description (optionnel)</label><textarea id="trombi-desc" rows="2"></textarea></div>
+    <button class="btn btn-primary" onclick="ajouterTrombi()">Ajouter</button>
+  </div>
+</div>
+
+<!-- CRÉER MEMBRE -->
+<div class="modal-overlay" id="modal-creer-membre">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-creer-membre')">×</button>
+    <h2>Créer un compte membre</h2>
+    <div id="alerte-creer-membre"></div>
+    <div class="form-groupe"><label>Nom *</label><input type="text" id="cm-nom"></div>
+    <div class="form-groupe"><label>Prénom</label><input type="text" id="cm-prenom"></div>
+    <div class="form-groupe"><label>Email *</label><input type="email" id="cm-email"></div>
+    <div class="form-groupe"><label>Téléphone</label><input type="tel" id="cm-tel"></div>
+    <div class="form-groupe"><label>Notes</label><textarea id="cm-notes" rows="2"></textarea></div>
+    <button class="btn btn-primary" onclick="creerMembre()">Créer le compte</button>
+    <div id="resultat-creation" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- PERMISSIONS -->
+<div class="modal-overlay" id="modal-permissions">
+  <div class="modal" style="max-width:620px">
+    <button class="modal-close" onclick="fermerModal('modal-permissions')">×</button>
+    <h2>Permissions de <span id="perms-nom-membre"></span></h2>
+    <div class="perms-grid" id="perms-grid"></div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="sauvegarderPermissions()">Sauvegarder</button>
+      <button class="btn btn-secondary" onclick="fermerModal('modal-permissions')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- DÉPENSE -->
+<div class="modal-overlay" id="modal-depense">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-depense')">×</button>
+    <h2>Ajouter une dépense</h2>
+    <div class="form-groupe"><label>Montant (€) *</label><input type="number" id="dep-montant" step="0.01" min="0"></div>
+    <div class="form-groupe"><label>Description *</label><input type="text" id="dep-desc"></div>
+    <div class="form-groupe"><label>Catégorie</label><select id="dep-cat"><option>Matériel</option><option>Costumes</option><option>Communication</option><option>Frais administratifs</option><option>Restauration</option><option>Transport</option><option>Divers</option></select></div>
+    <div class="form-groupe"><label>Date</label><input type="date" id="dep-date"></div>
+    <div class="form-groupe"><label>URL Justificatif (optionnel)</label><input type="url" id="dep-justif"></div>
+    <button class="btn btn-primary" onclick="ajouterDepense()">Enregistrer</button>
+  </div>
+</div>
+
+<!-- ENTRÉE -->
+<div class="modal-overlay" id="modal-entree">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-entree')">×</button>
+    <h2>Ajouter une entrée</h2>
+    <div class="form-groupe"><label>Montant (€) *</label><input type="number" id="ent-montant" step="0.01" min="0"></div>
+    <div class="form-groupe"><label>Description *</label><input type="text" id="ent-desc"></div>
+    <div class="form-groupe"><label>Catégorie</label><select id="ent-cat"><option>Cotisations</option><option>Billetterie</option><option>Subvention</option><option>Dons</option><option>Divers</option></select></div>
+    <div class="form-groupe"><label>Payeur</label><input type="text" id="ent-payeur"></div>
+    <div class="form-groupe"><label>Date</label><input type="date" id="ent-date"></div>
+    <button class="btn btn-primary" onclick="ajouterEntree()">Enregistrer</button>
+  </div>
+</div>
+
+<!-- ÉVÉNEMENT -->
+<div class="modal-overlay" id="modal-event">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-event')">×</button>
+    <h2>Créer un événement</h2>
+    <div class="form-groupe"><label>Titre *</label><input type="text" id="ev-titre"></div>
+    <div class="form-groupe"><label>Description</label><textarea id="ev-desc" rows="3"></textarea></div>
+    <div class="form-groupe"><label>Date *</label><input type="date" id="ev-date"></div>
+    <div class="form-groupe"><label>Lieu</label><input type="text" id="ev-lieu" value="Château de Talmont"></div>
+    <div class="form-groupe"><label>Type</label><select id="ev-type"><option>Spectacle</option><option>Réunion</option><option>Atelier</option><option>Autre</option></select></div>
+    <button class="btn btn-primary" onclick="creerEvent()">Créer</button>
+  </div>
+</div>
+
+<!-- RÉPONSE FORUM -->
+<div class="modal-overlay" id="modal-reponse">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modal-reponse')">×</button>
+    <h2>Répondre au message</h2>
+    <input type="hidden" id="reponse-parent-id">
+    <input id="reponse-nom" type="text" placeholder="Votre nom (optionnel)" style="width:100%;padding:8px;border:1px solid var(--beige3);border-radius:4px;margin-bottom:8px;font-family:inherit;background:var(--beige);">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.85rem"><input type="checkbox" id="reponse-anon"><label for="reponse-anon">Anonyme</label></div>
+    <textarea id="reponse-contenu" rows="4" style="width:100%;padding:10px;border:1px solid var(--beige3);border-radius:4px;font-family:inherit;background:var(--beige);resize:vertical;" placeholder="Votre réponse..."></textarea>
+    <div style="margin-top:10px"><button class="btn btn-primary" onclick="envoyerReponse()">Envoyer</button></div>
+  </div>
+</div>
+
+
+<!-- CRÉER/MODIFIER FORMULAIRE (admin) -->
+<div class="modal-overlay" id="modal-creer-form">
+  <div class="modal" style="max-width:680px">
+    <button class="modal-close" onclick="fermerModal('modal-creer-form')">×</button>
+    <h2 id="titre-modal-form">Créer un formulaire</h2>
+    <input type="hidden" id="form-edit-id">
+    <div id="alerte-creer-form"></div>
+    <div class="form-groupe"><label>Titre du formulaire *</label><input type="text" id="form-titre" placeholder="Ex : Formulaire d'adhésion"></div>
+    <div class="form-groupe"><label>Description</label><textarea id="form-desc" rows="2" placeholder="Courte description visible par le remplissant"></textarea></div>
+    <div class="form-groupe">
+      <label>Slug URL * <small style="color:var(--texte2)">(lettres, chiffres, tirets — ex: formulaireadhesion)</small></label>
+      <input type="text" id="form-slug" placeholder="formulaireadhesion">
+    </div>
+    <div class="form-groupe"><label>Image d'en-tête (URL, optionnel)</label><input type="url" id="form-img" placeholder="https://..."></div>
+    <div class="form-groupe"><label>Message de confirmation</label><input type="text" id="form-confirmation" value="Merci pour votre réponse !"></div>
+    <hr class="separateur">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="color:var(--bordeaux3);font-size:0.95rem">Questions</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('texte_court')">+ Court</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('texte_long')">+ Long</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('choix_unique')">+ Choix unique</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('choix_multiple')">+ Choix multiple</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('email')">+ Email</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('date')">+ Date</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('nombre')">+ Nombre</button>
+        <button class="btn btn-secondary btn-small" onclick="ajouterQuestion('image')">+ Image déco</button>
+      </div>
+    </div>
+    <div id="editeur-questions"></div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="sauvegarderFormulaire()">Enregistrer</button>
+      <button class="btn btn-secondary" onclick="fermerModal('modal-creer-form')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========================================================
+// CONFIG — REMPLACER PAR VOTRE URL APPS SCRIPT DÉPLOYÉ
+// ========================================================
+var API_URL = "https://script.google.com/macros/s/AKfycbwLFcFhbZukPQWonXqMsc_xxnQWWIlVKadc-juRGUYt4l4MMqET1xHmEYoBzaN9TRgmIg/exec";
+
+// ========================================================
+// ÉTAT GLOBAL
+// ========================================================
+var etat = {
+  membre: null,
+  token: localStorage.getItem("lcr_token") || null,
+  albumCourant: null,
+  membreCourantPerms: null
+};
+
+var LIBELLES_PERMS = {
+  poster_photos:         "Poster des photos",
+  voir_comptabilite:     "Voir la comptabilité",
+  modifier_comptabilite: "Modifier la comptabilité",
+  supprimer_messages:    "Supprimer des messages",
+  poster_actus:          "Poster des actualités",
+  modifier_comptes:      "Modifier les comptes",
+  reinitialiser_mdp:     "Réinitialiser un mot de passe",
+  gerer_evenements:      "Gérer les événements",
+  gerer_trombinoscope:   "Gérer le trombinoscope",
+  gerer_albums:          "Gérer les albums",
+  voir_membres:          "Voir la liste des membres",
+  exporter_donnees:      "Exporter les données",
+  admin_total:           "Administrateur total",
+  gerer_sponsors:        "Gérer les sponsors",
+  gerer_benevoles:       "Gérer les bénévoles",
+  valider_paiements:     "Valider les paiements",
+  envoyer_emails:        "Envoyer des e-mails",
+  gerer_documents:       "Gérer les documents",
+  moderer_forum:         "Modérer le forum",
+  gerer_reservations:    "Gérer les réservations",
+  gerer_formulaires:     "Gérer les formulaires"
+};
+
+// ========================================================
+// API
+// ========================================================
+async function api(params) {
+  try {
+    if (etat.token) params.token = etat.token;
+    var url = API_URL + "?" + new URLSearchParams(params).toString();
+    var r = await fetch(url);
+    return await r.json();
+  } catch(e) {
+    return {ok: false, erreur: "Erreur réseau: " + e.message};
+  }
+}
+
+async function apiPost(params) {
+  try {
+    if (etat.token) params.token = etat.token;
+    var r = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(params)
+    });
+    return await r.json();
+  } catch(e) {
+    return {ok: false, erreur: "Erreur réseau: " + e.message};
+  }
+}
+
+// ========================================================
+// AUTH
+// ========================================================
+async function seConnecter() {
+  var email = document.getElementById("login-email").value.trim();
+  var mdp   = document.getElementById("login-mdp").value;
+  if (!email || !mdp) { afficherAlerte("alerte-login","Email et mot de passe requis","erreur"); return; }
+  var hashMdp = await sha256(mdp);
+  var r = await api({action:"login", email:email, mdp:hashMdp});
+  if (r.ok) {
+    etat.token  = r.token;
+    etat.membre = r.membre;
+    localStorage.setItem("lcr_token", r.token);
+    localStorage.setItem("lcr_membre", JSON.stringify(r.membre));
+    fermerModal("modal-login");
+    mettreAJourInterface();
+    if (r.mdp_temporaire) {
+      setTimeout(function(){ ouvrirModal("modal-mdp"); afficherAlerte("alerte-mdp","Vous utilisez un mot de passe temporaire. Veuillez en définir un nouveau.","info"); }, 300);
+    }
+    chargerPageCourante();
+  } else {
+    afficherAlerte("alerte-login", r.erreur || "Erreur de connexion", "erreur");
+  }
+}
+
+function deconnecter() {
+  if (etat.token) api({action:"logout"});
+  etat.token  = null;
+  etat.membre = null;
+  localStorage.removeItem("lcr_token");
+  localStorage.removeItem("lcr_membre");
+  mettreAJourInterface();
+  afficherPage("accueil");
+}
+
+async function changerMdp() {
+  var ancien   = document.getElementById("mdp-ancien").value;
+  var nouveau  = document.getElementById("mdp-nouveau").value;
+  var confirm_ = document.getElementById("mdp-confirm").value;
+  if (nouveau !== confirm_) { afficherAlerte("alerte-mdp","Les mots de passe ne correspondent pas","erreur"); return; }
+  if (nouveau.length < 6)   { afficherAlerte("alerte-mdp","Minimum 6 caractères","erreur"); return; }
+  var ancienH = await sha256(ancien);
+  var nouveauH = await sha256(nouveau);
+  var r = await apiPost({action:"changer_mdp", ancien:ancienH, nouveau:nouveauH});
+  if (r.ok) { afficherAlerte("alerte-mdp","Mot de passe changé avec succès","ok"); }
+  else      { afficherAlerte("alerte-mdp", r.erreur||"Erreur","erreur"); }
+}
+
+// ========================================================
+// NAVIGATION
+// ========================================================
+var pages = {
+  accueil:       {label:"Accueil", public:true},
+  actus:         {label:"Actualités", public:true},
+  photos:        {label:"Photos", public:true},
+  trombi:        {label:"Trombinoscope", public:true},
+  forum:         {label:"Forum", public:true},
+  events:        {label:"Événements", public:true},
+  espace:        {label:"Espace membre", public:false},
+  membres:       {label:"Membres", public:false, perm:"voir_membres"},
+  compta:        {label:"Comptabilité", public:false, perm:"voir_comptabilite"},
+  formulaires:   {label:"Formulaires", public:false, perm:"gerer_formulaires"}
+};
+
+var pageCourante = "accueil";
+
+function mettreAJourInterface() {
+  var nav = document.getElementById("nav-principale");
+  nav.innerHTML = "";
+  Object.entries(pages).forEach(function([id, p]) {
+    if (p.public || etat.membre) {
+      if (p.perm && etat.membre && !hasPerm(p.perm)) return;
+      if (!p.public && !etat.membre) return;
+      var btn = document.createElement("button");
+      btn.textContent = p.label;
+      if (pageCourante === id) btn.classList.add("active");
+      btn.onclick = function(){ afficherPage(id); };
+      nav.appendChild(btn);
+    }
+  });
+
+  var infoUser = document.getElementById("info-user");
+  var btnConn  = document.getElementById("btn-connexion");
+  var btnDecon = document.getElementById("btn-deconnexion");
+  if (etat.membre) {
+    infoUser.textContent = etat.membre.prenom + " " + etat.membre.nom;
+    btnConn.style.display  = "none";
+    btnDecon.style.display = "block";
+  } else {
+    infoUser.textContent = "";
+    btnConn.style.display  = "block";
+    btnDecon.style.display = "none";
+  }
+
+  // Boutons conditionnels
+  setVisible("btn-poster-actu",    hasPerm("poster_actus"));
+  setVisible("btn-creer-album",    hasPerm("gerer_albums"));
+  setVisible("btn-ajouter-photo",  hasPerm("poster_photos"));
+  setVisible("btn-ajouter-trombi", hasPerm("gerer_trombinoscope"));
+  setVisible("btn-creer-event",    hasPerm("gerer_evenements"));
+  setVisible("btn-ajout-dep",      hasPerm("modifier_comptabilite"));
+  setVisible("btn-ajout-ent",      hasPerm("modifier_comptabilite"));
+  // Formulaires : gérés dans chargerFormulaires()
+}
+
+function afficherPage(id) {
+  pageCourante = id;
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  var pg = document.getElementById("page-"+id);
+  if (pg) pg.classList.add("active");
+  document.querySelectorAll("nav button").forEach(function(b){ b.classList.remove("active"); if(b.textContent === (pages[id]||{}).label) b.classList.add("active"); });
+  chargerPageCourante();
+}
+
+function chargerPageCourante() {
+  switch(pageCourante) {
+    case "accueil":  chargerAccueil(); break;
+    case "actus":    chargerActus(); break;
+    case "photos":   chargerAlbums(); break;
+    case "trombi":   chargerTrombi(); break;
+    case "forum":    chargerForum(); break;
+    case "events":   chargerEvents(); break;
+    case "espace":   chargerEspaceMembre(); break;
+    case "membres":  chargerMembres(); break;
+    case "compta":      chargerCompta(); break;
+    case "formulaires": chargerFormulaires(); break;
+    case "form-reponses": break; // chargé par voirReponses()
+  }
+}
+
+// ========================================================
+// ACCUEIL
+// ========================================================
+async function chargerAccueil() {
+  var r = await api({action:"get_actus", limit:"3"});
+  var cont = document.getElementById("accueil-actus");
+  if (!r.ok || !r.actus.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucune actualité pour le moment.</p>"; return; }
+  cont.innerHTML = r.actus.map(function(a){
+    return '<div class="carte"><h3>'+esc(a.titre)+'</h3><div class="carte-meta">'+formatDate(a.date_publication)+' · '+esc(a.auteur_nom)+'</div><p>'+esc(a.contenu).substring(0,200)+(a.contenu.length>200?"…":"")+'</p></div>';
+  }).join("");
+}
+
+// ========================================================
+// ACTUALITÉS
+// ========================================================
+async function chargerActus() {
+  var cont = document.getElementById("liste-actus");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_actus"});
+  if (!r.ok) { cont.innerHTML = "<p class='alerte alerte-erreur'>Erreur de chargement</p>"; return; }
+  if (!r.actus.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucune actualité.</p>"; return; }
+  cont.innerHTML = r.actus.map(function(a){
+    var actions = hasPerm("poster_actus") ? '<div style="margin-top:10px"><button class="btn btn-danger-full btn-small" onclick="supprimerActu(\''+a.id+'\')">Supprimer</button></div>' : '';
+    return '<div class="carte">'+(a.image_url?'<img src="'+esc(a.image_url)+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:4px;margin-bottom:12px" alt="">':'')+'<h3>'+esc(a.titre)+'</h3><div class="carte-meta">'+formatDate(a.date_publication)+' · '+esc(a.auteur_nom)+(a.categorie?' · <span class="badge badge-or">'+esc(a.categorie)+'</span>':'')+'</div><p>'+esc(a.contenu)+'</p>'+actions+'</div>';
+  }).join("");
+}
+
+async function posterActu() {
+  var r = await apiPost({
+    action:"poster_actu",
+    titre: document.getElementById("actu-titre").value,
+    contenu: document.getElementById("actu-contenu").value,
+    image_url: document.getElementById("actu-image").value,
+    categorie: document.getElementById("actu-categorie").value,
+    epingle: document.getElementById("actu-epingle").checked ? "TRUE" : "FALSE"
+  });
+  if (r.ok) { fermerModal("modal-actu"); chargerActus(); }
+  else afficherAlerte("alerte-actu", r.erreur||"Erreur", "erreur");
+}
+
+async function supprimerActu(id) {
+  if (!confirm("Supprimer cette actualité ?")) return;
+  var r = await apiPost({action:"supprimer_actu", id:id});
+  if (r.ok) chargerActus();
+}
+
+// ========================================================
+// PHOTOS
+// ========================================================
+async function chargerAlbums() {
+  document.getElementById("vue-albums").style.display = "";
+  document.getElementById("vue-photos").style.display = "none";
+  var cont = document.getElementById("liste-albums");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_albums"});
+  if (!r.ok || !r.albums.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucun album.</p>"; return; }
+  cont.innerHTML = r.albums.map(function(a){
+    return '<div class="carte-album" onclick="ouvrirAlbum(\''+a.id+'\',\''+esc(a.nom)+'\')"><h3>'+esc(a.nom)+'</h3><p>'+esc(a.description)+'</p></div>';
+  }).join("");
+}
+
+function afficherAlbums() { chargerAlbums(); }
+
+async function ouvrirAlbum(id, nom) {
+  etat.albumCourant = id;
+  document.getElementById("vue-albums").style.display = "none";
+  document.getElementById("vue-photos").style.display = "";
+  document.getElementById("titre-album-courant").textContent = nom;
+  var cont = document.getElementById("liste-photos");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_photos", album_id:id});
+  if (!r.ok || !r.photos.length) { cont.innerHTML = "<p style='color:var(--texte2);grid-column:1/-1'>Aucune photo dans cet album.</p>"; return; }
+  cont.innerHTML = r.photos.map(function(p){
+    var del = hasPerm("poster_photos") ? '<button class="btn btn-danger-full btn-small" style="width:100%;border-radius:0" onclick="event.stopPropagation();supprimerPhoto(\''+p.id+'\')">Supprimer</button>' : '';
+    return '<div class="carte-photo" onclick="ouvrirLightbox(\''+esc(p.url)+'\')"><img src="'+esc(p.miniature_url||p.url)+'" alt="'+esc(p.description)+'" loading="lazy"><div class="carte-photo-info"><p>'+esc(p.description)+'</p></div>'+del+'</div>';
+  }).join("");
+}
+
+async function creerAlbum() {
+  var r = await apiPost({action:"creer_album", nom:document.getElementById("album-nom").value, description:document.getElementById("album-desc").value});
+  if (r.ok) { fermerModal("modal-album"); chargerAlbums(); }
+}
+
+async function ajouterPhoto() {
+  var r = await apiPost({action:"ajouter_photo", url:document.getElementById("photo-url").value, description:document.getElementById("photo-desc").value, album:etat.albumCourant||""});
+  if (r.ok) { fermerModal("modal-photo"); if(etat.albumCourant) ouvrirAlbum(etat.albumCourant, document.getElementById("titre-album-courant").textContent); }
+}
+
+async function supprimerPhoto(id) {
+  if (!confirm("Supprimer cette photo ?")) return;
+  await apiPost({action:"supprimer_photo", id:id});
+  ouvrirAlbum(etat.albumCourant, document.getElementById("titre-album-courant").textContent);
+}
+
+function ouvrirLightbox(url) { document.getElementById("lightbox-img").src=url; document.getElementById("lightbox").classList.add("active"); }
+function fermerLightbox() { document.getElementById("lightbox").classList.remove("active"); }
+
+// ========================================================
+// TROMBINOSCOPE
+// ========================================================
+async function chargerTrombi() {
+  var cont = document.getElementById("liste-trombi");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_trombi"});
+  if (!r.ok || !r.membres.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Trombinoscope vide.</p>"; return; }
+  cont.innerHTML = r.membres.map(function(m){
+    var initiales = (m.prenom?m.prenom[0]:"")+(m.nom?m.nom[0]:"");
+    var avatar = m.photo_url ? '<img src="'+esc(m.photo_url)+'" alt="">' : initiales;
+    var del = hasPerm("gerer_trombinoscope") ? '<button class="btn btn-danger-full btn-small" style="margin-top:8px" onclick="supprimerTrombi(\''+m.id+'\')">Retirer</button>' : '';
+    return '<div class="carte-trombi"><div class="trombi-avatar">'+avatar+'</div><h3>'+esc(m.prenom)+' '+esc(m.nom)+'</h3><div class="role">'+esc(m.role_asso)+'</div><p>'+esc(m.description)+'</p>'+del+'</div>';
+  }).join("");
+}
+
+async function ajouterTrombi() {
+  var r = await apiPost({action:"ajouter_trombi",nom:document.getElementById("trombi-nom").value,prenom:document.getElementById("trombi-prenom").value,role_asso:document.getElementById("trombi-role").value,photo_url:document.getElementById("trombi-photo").value,description:document.getElementById("trombi-desc").value});
+  if(r.ok){fermerModal("modal-trombi-add");chargerTrombi();}
+}
+
+async function supprimerTrombi(id) {
+  if(!confirm("Retirer du trombinoscope ?"))return;
+  await apiPost({action:"supprimer_trombi",id:id});
+  chargerTrombi();
+}
+
+// ========================================================
+// FORUM
+// ========================================================
+async function chargerForum() {
+  var cont = document.getElementById("liste-forum");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_forum"});
+  if (!r.ok) { cont.innerHTML = "<p class='alerte alerte-erreur'>Erreur</p>"; return; }
+  if (!r.messages.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucun message. Soyez le premier !</p>"; return; }
+  cont.innerHTML = r.messages.map(function(m){ return rendreMsgForum(m, false); }).join("");
+}
+
+function rendreMsgForum(m, estReponse) {
+  var actionsAdmin = hasPerm("supprimer_messages") ? '<button class="btn-danger" onclick="supprimerMsgForum(\''+m.id+'\')">Supprimer</button>' : '';
+  return '<div class="message-forum'+(estReponse?" reponse":"")+'"><div class="message-auteur">'+esc(m.auteur_nom)+'</div><div class="message-date">'+formatDate(m.date)+'</div><div class="message-contenu">'+esc(m.contenu)+'</div><div class="message-actions"><button class="btn-repondre" onclick="ouvrirReponse(\''+m.id+'\')">Répondre</button>'+actionsAdmin+'</div></div>';
+}
+
+async function posterMessageForum() {
+  var contenu = document.getElementById("forum-contenu").value.trim();
+  var nom     = document.getElementById("forum-nom").value.trim();
+  var anon    = document.getElementById("forum-anon").checked;
+  if (!contenu) return;
+  var r = await apiPost({action:"poster_message", contenu:contenu, auteur_nom:nom||"Visiteur", anonyme:anon});
+  if (r.ok) { document.getElementById("forum-contenu").value=""; document.getElementById("forum-nom").value=""; chargerForum(); }
+}
+
+async function supprimerMsgForum(id) {
+  if(!confirm("Supprimer ce message ?"))return;
+  await apiPost({action:"supprimer_message",id:id});
+  chargerForum();
+}
+
+function ouvrirReponse(parentId) {
+  document.getElementById("reponse-parent-id").value = parentId;
+  ouvrirModal("modal-reponse");
+}
+
+async function envoyerReponse() {
+  var contenu  = document.getElementById("reponse-contenu").value.trim();
+  var nom      = document.getElementById("reponse-nom").value.trim();
+  var anon     = document.getElementById("reponse-anon").checked;
+  var parentId = document.getElementById("reponse-parent-id").value;
+  if (!contenu) return;
+  var r = await apiPost({action:"poster_message",contenu:contenu,auteur_nom:nom||"Visiteur",anonyme:anon,parent_id:parentId});
+  if(r.ok){fermerModal("modal-reponse");chargerForum();}
+}
+
+// ========================================================
+// ÉVÉNEMENTS
+// ========================================================
+async function chargerEvents() {
+  var cont = document.getElementById("liste-events");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_events"});
+  if (!r.ok) return;
+  if (!r.evenements.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucun événement.</p>"; return; }
+  cont.innerHTML = r.evenements.map(function(e){
+    var del = hasPerm("gerer_evenements") ? '<button class="btn btn-danger-full btn-small" style="margin-top:10px" onclick="supprimerEvent(\''+e.id+'\')">Supprimer</button>' : '';
+    return '<div class="carte-event"><h3>'+esc(e.titre)+'</h3><div class="date-event">'+formatDate(e.date_debut)+'</div><p><strong>Lieu :</strong> '+esc(e.lieu)+'</p><p style="margin-top:6px">'+esc(e.description)+'</p>'+del+'</div>';
+  }).join("");
+}
+
+async function creerEvent() {
+  var r = await apiPost({action:"creer_event",titre:document.getElementById("ev-titre").value,description:document.getElementById("ev-desc").value,date_debut:document.getElementById("ev-date").value,lieu:document.getElementById("ev-lieu").value,type:document.getElementById("ev-type").value});
+  if(r.ok){fermerModal("modal-event");chargerEvents();}
+}
+
+async function supprimerEvent(id) {
+  if(!confirm("Supprimer cet événement ?"))return;
+  await apiPost({action:"supprimer_event",id:id});
+  chargerEvents();
+}
+
+// ========================================================
+// ESPACE MEMBRE
+// ========================================================
+async function chargerEspaceMembre() {
+  if (!etat.membre) { afficherPage("accueil"); return; }
+  var info = document.getElementById("profil-info");
+  var m = etat.membre;
+  info.innerHTML = '<p><strong>Nom :</strong> '+esc(m.prenom)+' '+esc(m.nom)+'</p><p><strong>Email :</strong> '+esc(m.email)+'</p><p><strong>Téléphone :</strong> '+(m.telephone||"—")+'</p><p><strong>Membre depuis :</strong> '+formatDate(m.date_inscription)+'</p>';
+
+  if (hasPerm("voir_membres")) {
+    document.getElementById("carte-dashboard").style.display = "";
+    var r = await api({action:"dashboard_stats"});
+    if (r.ok) {
+      document.getElementById("stats-dashboard").innerHTML =
+        '<div class="stat-carte"><div class="stat-val">'+r.membres_actifs+'</div><div class="stat-label">Membres actifs</div></div>'+
+        '<div class="stat-carte"><div class="stat-val" style="color:var(--or)">'+r.prochains_events+'</div><div class="stat-label">Prochains événements</div></div>'+
+        '<div class="stat-carte"><div class="stat-val" style="color:#2e7d32">'+r.total_entrees+'€</div><div class="stat-label">Total entrées</div></div>'+
+        '<div class="stat-carte"><div class="stat-val" style="color:#c00">'+r.total_depenses+'€</div><div class="stat-label">Total dépenses</div></div>'+
+        '<div class="stat-carte"><div class="stat-val">'+r.solde+'€</div><div class="stat-label">Solde</div></div>';
+    }
+  }
+}
+
+// ========================================================
+// GESTION MEMBRES
+// ========================================================
+async function chargerMembres() {
+  var corps = document.getElementById("corps-membres");
+  corps.innerHTML = '<tr><td colspan="6" class="spinner">Chargement...</td></tr>';
+  var r = await api({action:"get_membres"});
+  if (!r.ok) return;
+  corps.innerHTML = r.membres.map(function(m){
+    return '<tr><td>'+esc(m.nom)+'</td><td>'+esc(m.prenom)+'</td><td>'+esc(m.email)+'</td><td><span class="badge '+(m.actif==="TRUE"?"badge-ok":"badge-non")+'">'+(m.actif==="TRUE"?"Actif":"Inactif")+'</span></td><td>'+formatDate(m.date_inscription)+'</td><td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary btn-small" onclick="ouvrirPermissions(\''+m.id+'\',\''+esc(m.prenom)+' '+esc(m.nom)+'\')">Permissions</button><button class="btn btn-or btn-small" onclick="resetMdp(\''+m.id+'\')">Reset mdp</button><button class="btn btn-secondary btn-small" onclick="toggleMembre(\''+m.id+'\')">Activer/Désactiver</button></td></tr>';
+  }).join("");
+}
+
+async function creerMembre() {
+  var r = await apiPost({action:"creer_membre",nom:document.getElementById("cm-nom").value,prenom:document.getElementById("cm-prenom").value,email:document.getElementById("cm-email").value,telephone:document.getElementById("cm-tel").value,notes:document.getElementById("cm-notes").value});
+  var res = document.getElementById("resultat-creation");
+  if (r.ok) {
+    res.innerHTML = '<div class="alerte alerte-ok">Compte créé ! Mot de passe temporaire : <strong>'+r.mdp_temporaire+'</strong><br>Communiquez-le à la personne, elle devra le changer à la première connexion.</div>';
+    chargerMembres();
+  } else {
+    afficherAlerte("alerte-creer-membre", r.erreur||"Erreur", "erreur");
+  }
+}
+
+async function resetMdp(id) {
+  if(!confirm("Réinitialiser le mot de passe de ce membre ?"))return;
+  var r = await apiPost({action:"reset_mdp",id:id});
+  if(r.ok) alert("Nouveau mot de passe temporaire : "+r.mdp_temporaire);
+}
+
+async function toggleMembre(id) {
+  var r = await apiPost({action:"toggle_membre",id:id});
+  if(r.ok) chargerMembres();
+}
+
+async function ouvrirPermissions(id, nom) {
+  etat.membreCourantPerms = id;
+  document.getElementById("perms-nom-membre").textContent = nom;
+  var r = await api({action:"get_permissions",id:id});
+  var grid = document.getElementById("perms-grid");
+  grid.innerHTML = "";
+  Object.entries(LIBELLES_PERMS).forEach(function([k,v]){
+    var checked = r.ok && r.permissions && r.permissions[k] ? "checked" : "";
+    grid.innerHTML += '<div class="perm-item"><input type="checkbox" id="perm-'+k+'" '+checked+'><label for="perm-'+k+'">'+v+'</label></div>';
+  });
+  ouvrirModal("modal-permissions");
+}
+
+async function sauvegarderPermissions() {
+  var params = {action:"set_permissions", id:etat.membreCourantPerms};
+  Object.keys(LIBELLES_PERMS).forEach(function(k){
+    var el = document.getElementById("perm-"+k);
+    if(el) params[k] = el.checked;
+  });
+  var r = await apiPost(params);
+  if(r.ok){fermerModal("modal-permissions");alert("Permissions sauvegardées !");}
+}
+
+// ========================================================
+// COMPTABILITÉ
+// ========================================================
+var modeCompta = "entrees";
+
+async function chargerCompta() {
+  var r1 = await api({action:"get_entrees"});
+  var r2 = await api({action:"get_depenses"});
+  if (r1.ok) document.getElementById("stat-entrees").textContent = r1.total.toFixed(2)+"€";
+  if (r2.ok) document.getElementById("stat-depenses").textContent = r2.total.toFixed(2)+"€";
+  if (r1.ok && r2.ok) {
+    var solde = r1.total - r2.total;
+    var el = document.getElementById("stat-solde");
+    el.textContent = solde.toFixed(2)+"€";
+    el.style.color = solde >= 0 ? "var(--bordeaux)" : "#c00";
+  }
+  afficherCompta(modeCompta);
+}
+
+async function afficherCompta(mode) {
+  modeCompta = mode;
+  var action  = mode === "entrees" ? "get_entrees" : "get_depenses";
+  var r = await api({action:action});
+  var cont = document.getElementById("liste-compta");
+  if (!r.ok) return;
+  var lignes = mode === "entrees" ? r.entrees : r.depenses;
+  if (!lignes || !lignes.length) { cont.innerHTML = "<p style='color:var(--texte2);padding:12px'>Aucune opération.</p>"; return; }
+  cont.innerHTML = '<div style="background:var(--blanc);border-radius:8px;border:1px solid var(--beige3)">'+
+    lignes.map(function(l){
+      var cl = mode==="entrees"?"montant-ent":"montant-dep";
+      var sign = mode==="entrees"?"+":"-";
+      var del = hasPerm("modifier_comptabilite") ? '<button class="btn-danger" onclick="supprimerOp(\''+l.id+'\',\''+mode+'\')">×</button>' : '';
+      return '<div class="compta-ligne"><div><strong>'+esc(l.description)+'</strong><div style="font-size:0.78rem;color:var(--texte2)">'+esc(l.categorie)+' · '+formatDate(l.date)+' · '+esc(l.auteur_nom)+'</div></div><div style="display:flex;align-items:center;gap:8px"><span class="'+cl+'">'+sign+parseFloat(l.montant||0).toFixed(2)+'€</span>'+del+'</div></div>';
+    }).join("") + '</div>';
+}
+
+async function ajouterDepense() {
+  var r = await apiPost({action:"ajouter_depense",montant:document.getElementById("dep-montant").value,description:document.getElementById("dep-desc").value,categorie:document.getElementById("dep-cat").value,date:document.getElementById("dep-date").value,justificatif_url:document.getElementById("dep-justif").value});
+  if(r.ok){fermerModal("modal-depense");chargerCompta();}
+}
+
+async function ajouterEntree() {
+  var r = await apiPost({action:"ajouter_entree",montant:document.getElementById("ent-montant").value,description:document.getElementById("ent-desc").value,categorie:document.getElementById("ent-cat").value,payeur:document.getElementById("ent-payeur").value,date:document.getElementById("ent-date").value});
+  if(r.ok){fermerModal("modal-entree");chargerCompta();}
+}
+
+async function supprimerOp(id, type) {
+  if(!confirm("Supprimer cette opération ?"))return;
+  var r = await apiPost({action:"supprimer_operation",id:id,type:type==="entrees"?"entree":"depense"});
+  if(r.ok) chargerCompta();
+}
+
+// ========================================================
+// UTILITAIRES
+// ========================================================
+function hasPerm(perm) {
+  if (!etat.membre) return false;
+  if (!etat.membre.permissions) return false;
+  return etat.membre.permissions.admin_total || etat.membre.permissions[perm];
+}
+
+function setVisible(id, visible) {
+  var el = document.getElementById(id);
+  if (el) el.style.display = visible ? "" : "none";
+}
+
+function ouvrirModal(id) { document.getElementById(id).classList.add("active"); }
+function fermerModal(id) { document.getElementById(id).classList.remove("active"); }
+document.querySelectorAll(".modal-overlay").forEach(function(m){
+  m.addEventListener("click",function(e){ if(e.target===m) m.classList.remove("active"); });
+});
+
+function afficherAlerte(id, msg, type) {
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = '<div class="alerte alerte-'+type+'">'+esc(msg)+'</div>';
+  setTimeout(function(){ el.innerHTML=""; }, 4000);
+}
+
+function esc(str) {
+  if (!str) return "";
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  try {
+    var d = new Date(iso);
+    return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  } catch(e){ return iso; }
+}
+
+async function sha256(message) {
+  var msgBuffer = new TextEncoder().encode(message);
+  var hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  var hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+}
+
+
+// ========================================================
+// FORMULAIRES — ADMIN
+// ========================================================
+var questionsEnCours = []; // tableau des questions du formulaire en cours d'édition
+
+async function chargerFormulaires() {
+  var cont = document.getElementById("liste-formulaires");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_formulaires"});
+  if (!r.ok) { cont.innerHTML = "<p class='alerte alerte-erreur'>Erreur</p>"; return; }
+  if (!r.formulaires.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucun formulaire créé.</p>"; return; }
+  cont.innerHTML = r.formulaires.map(function(f){
+    var lien = window.location.origin + window.location.pathname + "?formulaire=" + f.slug;
+    var statut = f.actif === "TRUE"
+      ? '<span class="badge badge-ok">Actif</span>'
+      : '<span class="badge badge-non">Inactif</span>';
+    return '<div class="carte-formulaire">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+        '<h3 style="margin:0">'+esc(f.titre)+'</h3>' + statut +
+      '</div>' +
+      '<p style="font-size:0.85rem;color:var(--texte2);margin-bottom:10px">'+esc(f.description)+'</p>' +
+      '<div style="margin-bottom:10px;font-size:0.8rem">🔗 Lien public : <span class="slug-link">?formulaire='+esc(f.slug)+'</span> ' +
+        '<button class="btn btn-secondary btn-small" onclick="copierLien(\''+esc(lien)+'\')">Copier</button></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<button class="btn btn-secondary btn-small" onclick="voirReponses(\''+f.id+'\',\''+esc(f.titre)+'\')">Voir réponses</button>' +
+        '<button class="btn btn-secondary btn-small" onclick="modifierFormulaire(\''+f.id+'\')">Modifier</button>' +
+        '<button class="btn btn-secondary btn-small" onclick="toggleForm(\''+f.id+'\')">Activer/Désactiver</button>' +
+        '<button class="btn btn-danger-full btn-small" onclick="supprimerForm(\''+f.id+'\')">Supprimer</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function ouvrirCreerFormulaire() {
+  document.getElementById("form-edit-id").value = "";
+  document.getElementById("form-titre").value = "";
+  document.getElementById("form-desc").value = "";
+  document.getElementById("form-slug").value = "";
+  document.getElementById("form-img").value = "";
+  document.getElementById("form-confirmation").value = "Merci pour votre réponse !";
+  document.getElementById("titre-modal-form").textContent = "Créer un formulaire";
+  questionsEnCours = [];
+  rendreEditeurQuestions();
+  ouvrirModal("modal-creer-form");
+}
+
+function copierLien(lien) {
+  navigator.clipboard.writeText(lien).then(function(){ alert("Lien copié !"); });
+}
+
+async function modifierFormulaire(id) {
+  var r = await api({action:"get_formulaires"});
+  if (!r.ok) return;
+  var f = r.formulaires.find(function(x){ return x.id === id; });
+  if (!f) return;
+  document.getElementById("form-edit-id").value = f.id;
+  document.getElementById("form-titre").value = f.titre;
+  document.getElementById("form-desc").value = f.description;
+  document.getElementById("form-slug").value = f.slug;
+  document.getElementById("form-img").value = f.image_header_url||"";
+  document.getElementById("form-confirmation").value = f.message_confirmation||"Merci !";
+  document.getElementById("titre-modal-form").textContent = "Modifier le formulaire";
+  try { questionsEnCours = JSON.parse(f.questions_json); } catch(e) { questionsEnCours = []; }
+  rendreEditeurQuestions();
+  ouvrirModal("modal-creer-form");
+}
+
+function ajouterQuestion(type) {
+  var id = "q" + (Date.now());
+  var q = {id:id, type:type, label:"", requis:false, options:[], image_url:""};
+  if (type === "choix_unique" || type === "choix_multiple") q.options = ["Option 1","Option 2"];
+  questionsEnCours.push(q);
+  rendreEditeurQuestions();
+}
+
+function supprimerQuestion(qid) {
+  questionsEnCours = questionsEnCours.filter(function(q){ return q.id !== qid; });
+  rendreEditeurQuestions();
+}
+
+function lireQuestions() {
+  var blocs = document.querySelectorAll(".q-edit-bloc");
+  var questions = [];
+  blocs.forEach(function(bloc){
+    var qid = bloc.dataset.qid;
+    var q = questionsEnCours.find(function(x){ return x.id === qid; }) || {};
+    var labelEl = bloc.querySelector(".qe-label");
+    var reqEl = bloc.querySelector(".qe-requis");
+    var imgEl = bloc.querySelector(".qe-image");
+    var updated = {
+      id: qid,
+      type: q.type,
+      label: labelEl ? labelEl.value : "",
+      requis: reqEl ? reqEl.checked : false,
+      image_url: imgEl ? imgEl.value : "",
+      options: []
+    };
+    if (q.type === "choix_unique" || q.type === "choix_multiple") {
+      bloc.querySelectorAll(".qe-option").forEach(function(o){ if(o.value.trim()) updated.options.push(o.value.trim()); });
+    }
+    questions.push(updated);
+  });
+  return questions;
+}
+
+function rendreEditeurQuestions() {
+  var cont = document.getElementById("editeur-questions");
+  if (!questionsEnCours.length) {
+    cont.innerHTML = '<p style="color:var(--texte2);font-size:0.85rem;text-align:center;padding:16px">Ajoutez des questions avec les boutons ci-dessus.</p>';
+    return;
+  }
+  var typesLabels = {
+    texte_court:"Réponse courte", texte_long:"Réponse longue",
+    choix_unique:"Choix unique (radio)", choix_multiple:"Choix multiple (cases)",
+    email:"Email", tel:"Téléphone", date:"Date", nombre:"Nombre", image:"Image décorative"
+  };
+  cont.innerHTML = questionsEnCours.map(function(q, idx){
+    var optionsHtml = "";
+    if (q.type === "choix_unique" || q.type === "choix_multiple") {
+      optionsHtml = '<label style="font-size:0.8rem;margin-top:8px;display:block;color:var(--texte2)">Options (une par ligne) :</label>' +
+        (q.options||[]).map(function(o){ return '<input class="qe-option" value="'+esc(o)+'" placeholder="Option">'; }).join("") +
+        '<button class="btn btn-secondary btn-small" style="margin-top:4px" onclick="ajouterOption(\''+q.id+'\')">+ Option</button>';
+    }
+    var imageHtml = "";
+    if (q.type === "image") {
+      imageHtml = '<label style="font-size:0.8rem;margin-top:8px;display:block;color:var(--texte2)">URL de l&#39;image :</label>' +
+        '<input class="qe-image" value="'+esc(q.image_url||"")+'" placeholder="https://...">';
+    }
+    return '<div class="q-edit-bloc" data-qid="'+q.id+'">' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+        '<span style="background:var(--bordeaux);color:var(--beige);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0">'+(idx+1)+'</span>' +
+        '<span style="font-size:0.78rem;color:var(--or);font-style:italic">'+esc(typesLabels[q.type]||q.type)+'</span>' +
+        '<button class="btn btn-danger-full btn-small" style="margin-left:auto" onclick="supprimerQuestion(\''+q.id+'\')">×</button>' +
+      '</div>' +
+      (q.type !== "image" ? '<label style="font-size:0.8rem;color:var(--texte2)">Intitulé de la question :</label>' +
+        '<input class="qe-label" value="'+esc(q.label)+'" placeholder="Votre question...">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" class="qe-requis" '+(q.requis?"checked":"")+' style="width:16px;height:16px"><label style="font-size:0.82rem">Obligatoire</label></div>' : "") +
+      optionsHtml + imageHtml +
+    '</div>';
+  }).join("");
+}
+
+function ajouterOption(qid) {
+  questionsEnCours.forEach(function(q){
+    if (q.id === qid) { q.options = q.options || []; q.options.push(""); }
+  });
+  // Sync current values before re-render
+  var blocs = document.querySelectorAll(".q-edit-bloc");
+  blocs.forEach(function(bloc){
+    var bid = bloc.dataset.qid;
+    var q = questionsEnCours.find(function(x){ return x.id === bid; });
+    if (q && (q.type === "choix_unique" || q.type === "choix_multiple")) {
+      var opts = [];
+      bloc.querySelectorAll(".qe-option").forEach(function(o){ opts.push(o.value); });
+      if (bid !== qid) q.options = opts;
+    }
+  });
+  rendreEditeurQuestions();
+}
+
+async function sauvegarderFormulaire() {
+  var id = document.getElementById("form-edit-id").value;
+  var titre = document.getElementById("form-titre").value.trim();
+  var slug = document.getElementById("form-slug").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"");
+  if (!titre) { afficherAlerte("alerte-creer-form","Titre requis","erreur"); return; }
+  if (!slug)  { afficherAlerte("alerte-creer-form","Slug URL requis (lettres et chiffres)","erreur"); return; }
+
+  questionsEnCours = lireQuestions();
+  var params = {
+    titre: titre,
+    description: document.getElementById("form-desc").value,
+    slug: slug,
+    image_header_url: document.getElementById("form-img").value,
+    message_confirmation: document.getElementById("form-confirmation").value || "Merci pour votre réponse !",
+    questions_json: JSON.stringify(questionsEnCours)
+  };
+
+  var r;
+  if (id) {
+    params.action = "modifier_formulaire";
+    params.id = id;
+    r = await apiPost(params);
+  } else {
+    params.action = "creer_formulaire";
+    r = await apiPost(params);
+  }
+
+  if (r.ok) {
+    fermerModal("modal-creer-form");
+    chargerFormulaires();
+    if (!id) {
+      var lien = window.location.origin + window.location.pathname + "?formulaire=" + slug;
+      alert("Formulaire créé !\nLien public : " + lien);
+    }
+  } else {
+    afficherAlerte("alerte-creer-form", r.erreur||"Erreur","erreur");
+  }
+}
+
+async function supprimerForm(id) {
+  if (!confirm("Supprimer ce formulaire et toutes ses réponses ?")) return;
+  var r = await apiPost({action:"supprimer_formulaire", id:id});
+  if (r.ok) chargerFormulaires();
+}
+
+async function toggleForm(id) {
+  var r = await apiPost({action:"toggle_formulaire", id:id});
+  if (r.ok) chargerFormulaires();
+}
+
+async function voirReponses(id, titre) {
+  document.getElementById("titre-form-reponses").textContent = "Réponses — " + titre;
+  afficherPage("form-reponses");
+  var cont = document.getElementById("liste-reponses-form");
+  cont.innerHTML = '<div class="spinner">Chargement...</div>';
+  var r = await api({action:"get_reponses_formulaire", formulaire_id:id});
+  if (!r.ok) { cont.innerHTML = "<p class='alerte alerte-erreur'>Erreur</p>"; return; }
+  if (!r.reponses.length) { cont.innerHTML = "<p style='color:var(--texte2)'>Aucune réponse pour ce formulaire.</p>"; return; }
+  cont.innerHTML = r.reponses.map(function(rep){
+    var reps = rep.reponses || [];
+    var lignes = reps.map(function(rv){
+      return '<tr><td style="color:var(--texte2)">'+esc(rv.question_label)+'</td><td>'+esc(rv.valeur)+'</td></tr>';
+    }).join("");
+    return '<div class="carte" style="margin-bottom:12px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+        '<span style="font-size:0.78rem;color:var(--texte2)">'+formatDate(rep.date_soumission)+'</span>' +
+        '<button class="btn btn-danger-full btn-small" onclick="supprimerRepForm(\''+rep.id+'\')">Supprimer</button>' +
+      '</div>' +
+      '<table class="reponses-table"><thead><tr><th>Question</th><th>Réponse</th></tr></thead><tbody>'+lignes+'</tbody></table>' +
+    '</div>';
+  }).join("");
+}
+
+async function supprimerRepForm(id) {
+  if (!confirm("Supprimer cette réponse ?")) return;
+  var r = await apiPost({action:"supprimer_reponse", id:id});
+  if (r.ok) {
+    var btn = event.target;
+    btn.closest(".carte").remove();
+  }
+}
+
+// ========================================================
+// FORMULAIRE PUBLIC (vue remplissant)
+// Accessible via ?formulaire=slug dans l'URL
+// ========================================================
+var formulairePublicCourant = null;
+
+async function chargerFormulairePublic(slug) {
+  var cont = document.getElementById("form-public-container");
+  cont.innerHTML = '<div class="spinner">Chargement du formulaire...</div>';
+  var r = await api({action:"get_formulaire_by_slug", slug:slug});
+  if (!r.ok) {
+    cont.innerHTML = '<div class="alerte alerte-erreur">Formulaire introuvable ou fermé.</div>';
+    return;
+  }
+  formulairePublicCourant = r.formulaire;
+  rendreFormulairePublic(r.formulaire);
+}
+
+function rendreFormulairePublic(f) {
+  var cont = document.getElementById("form-public-container");
+  var questions = f.questions || [];
+  var questionsHtml = questions.map(function(q, idx){
+    var label = '<div class="q-label">'+esc(q.label)+(q.requis?'<span class="q-required">*</span>':'')+' </div>';
+    var input = "";
+    if (q.type === "image") {
+      return '<div class="question-bloc">' +
+        (q.image_url ? '<img src="'+esc(q.image_url)+'" style="width:100%;max-height:240px;object-fit:cover;border-radius:4px">' : '') +
+      '</div>';
+    }
+    if (q.type === "texte_court" || q.type === "email" || q.type === "tel" || q.type === "nombre") {
+      var t = q.type === "email" ? "email" : q.type === "tel" ? "tel" : q.type === "nombre" ? "number" : "text";
+      input = '<input type="'+t+'" class="q-input" id="qresp-'+q.id+'" '+(q.requis?"required":"")+' placeholder="Votre réponse...">';
+    } else if (q.type === "texte_long") {
+      input = '<textarea class="q-input q-textarea" id="qresp-'+q.id+'" '+(q.requis?"required":"")+' placeholder="Votre réponse..."></textarea>';
+    } else if (q.type === "date") {
+      input = '<input type="date" class="q-input" id="qresp-'+q.id+'" '+(q.requis?"required":"")+'>';
+    } else if (q.type === "choix_unique") {
+      input = '<div class="q-radio" id="qresp-'+q.id+'">' +
+        (q.options||[]).map(function(o, oi){
+          return '<label><input type="radio" name="q-'+q.id+'" value="'+esc(o)+'"> '+esc(o)+'</label>';
+        }).join("") + '</div>';
+    } else if (q.type === "choix_multiple") {
+      input = '<div class="q-checkbox" id="qresp-'+q.id+'">' +
+        (q.options||[]).map(function(o, oi){
+          return '<label><input type="checkbox" name="q-'+q.id+'" value="'+esc(o)+'"> '+esc(o)+'</label>';
+        }).join("") + '</div>';
+    }
+    return '<div class="question-bloc">'+label+input+'</div>';
+  }).join("");
+
+  var imgHeader = f.image_header_url
+    ? '<img src="'+esc(f.image_header_url)+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px 8px 0 0;display:block">'
+    : '';
+
+  cont.innerHTML =
+    imgHeader +
+    '<div class="formulaire-public">' +
+      '<div class="form-header">' +
+        '<h2>'+esc(f.titre)+'</h2>' +
+        '<p>'+esc(f.description)+'</p>' +
+      '</div>' +
+      '<div class="form-body">' +
+        '<div id="alerte-form-public"></div>' +
+        '<div class="form-builder">'+questionsHtml+'</div>' +
+        '<div style="margin-top:24px;display:flex;gap:12px;align-items:center">' +
+          '<button class="btn btn-primary" onclick="soumettreFormulairePublic()">Envoyer</button>' +
+          '<span style="font-size:0.78rem;color:var(--texte2)">* champs obligatoires</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+async function soumettreFormulairePublic() {
+  if (!formulairePublicCourant) return;
+  var questions = formulairePublicCourant.questions || [];
+  var reponses = [];
+  var erreur = null;
+
+  questions.forEach(function(q){
+    if (q.type === "image") return;
+    var el = document.getElementById("qresp-"+q.id);
+    var valeur = "";
+    if (q.type === "choix_unique") {
+      var checked = document.querySelector('input[name="q-'+q.id+'"]:checked');
+      valeur = checked ? checked.value : "";
+    } else if (q.type === "choix_multiple") {
+      var checked2 = document.querySelectorAll('input[name="q-'+q.id+'"]:checked');
+      valeur = Array.from(checked2).map(function(c){ return c.value; }).join(", ");
+    } else {
+      valeur = el ? el.value.trim() : "";
+    }
+    if (q.requis && !valeur) {
+      erreur = "Le champ « " + q.label + " » est obligatoire.";
+    }
+    reponses.push({question_id: q.id, question_label: q.label, valeur: valeur});
+  });
+
+  if (erreur) { afficherAlerte("alerte-form-public", erreur, "erreur"); return; }
+
+  var r = await apiPost({
+    action: "soumettre_formulaire",
+    slug: formulairePublicCourant.slug,
+    reponses_json: JSON.stringify(reponses)
+  });
+
+  if (r.ok) {
+    document.getElementById("form-public-container").innerHTML =
+      '<div class="succes-formulaire">' +
+        '<div class="check">✓</div>' +
+        '<h3>Merci !</h3>' +
+        '<p>'+esc(r.message)+'</p>' +
+        '<button class="btn btn-secondary" style="margin-top:20px" onclick="afficherPage(&#39;accueil&#39;)">Retour à l&#39;accueil</button>' +
+      '</div>';
+  } else {
+    afficherAlerte("alerte-form-public", r.erreur||"Erreur lors de l'envoi.", "erreur");
+  }
+}
+
+// ========================================================
+// INIT
+// ========================================================
+window.addEventListener("DOMContentLoaded", function() {
+  var membreStocke = localStorage.getItem("lcr_membre");
+  if (etat.token && membreStocke) {
+    try { etat.membre = JSON.parse(membreStocke); } catch(e) {}
+  }
+  // Routing URL : ?formulaire=slug affiche directement le formulaire public
+  var urlParams = new URLSearchParams(window.location.search);
+  var slugForm = urlParams.get("formulaire");
+  if (slugForm) {
+    mettreAJourInterface();
+    afficherPage("form-public");
+    chargerFormulairePublic(slugForm);
+    return;
+  }
+  mettreAJourInterface();
+  chargerPageCourante();
+});
+</script>
+</body>
+</html>
